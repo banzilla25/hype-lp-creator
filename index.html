@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYPE Media Indonesia — Official Partner TikTok GO</title>
+  <meta name="description" content="HYPE Media Indonesia membantu brand mendatangkan pengunjung lewat ribuan kreator TikTok. Official Partner Resmi TikTok GO." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'hype-yellow':      '#FFD60A',
+            'hype-yellow-dark': '#E6BC00',
+            'hype-blue':        '#3B82F6',
+            'hype-blue-dark':   '#1D4ED8',
+            'ink':              '#0A0A0A',
+            'ink-soft':         '#404040',
+            'gray-bg':          '#F5F5F5',
+            'gray-line':        '#E5E5E5',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-white text-ink antialiased">
+
+<!-- ════════════════════════════════════════════
+     FLOATING WhatsApp Corner Button
+════════════════════════════════════════════ -->
+<a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+   target="_blank" rel="noopener"
+   class="wa-float" aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ════════════════════════════════════════════
+     STICKY CTA BAR (bottom center)
+════════════════════════════════════════════ -->
+<div id="sticky-cta" role="complementary" aria-label="Konsultasi gratis">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-text">
+      Slot terbatas — <span>konsultasi gratis</span> sekarang!
+    </div>
+    <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+       target="_blank" rel="noopener" class="sticky-cta-btn">
+      Chat WA Sekarang
+    </a>
+    <button id="sticky-cta-close" class="sticky-cta-close" aria-label="Tutup">✕</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 1 — NAVBAR
+════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-4 lg:px-0">
+  <div class="max-w-6xl mx-auto flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center">
+      <img src="image/logo/hype-logo.png" alt="HYPE Media Indonesia" class="h-9 w-auto" />
+    </a>
+
+    <!-- Desktop nav links -->
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="#bukti"      class="text-sm font-semibold text-ink-soft hover:text-ink transition-colors">Studi Kasus</a>
+      <a href="#cara-kerja" class="text-sm font-semibold text-ink-soft hover:text-ink transition-colors">Cara Kerja</a>
+      <a href="#paket"      class="text-sm font-semibold text-ink-soft hover:text-ink transition-colors">Paket</a>
+      <a href="#faq"        class="text-sm font-semibold text-ink-soft hover:text-ink transition-colors">FAQ</a>
+    </div>
+
+    <!-- Desktop right -->
+    <div class="hidden lg:flex items-center gap-3">
+      <span class="text-xs font-extrabold bg-ink text-hype-yellow px-3 py-1.5 rounded-full">✓ Official Partner TikTok GO</span>
+      <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+         target="_blank" class="btn-primary text-sm px-5 py-3">
+        Konsultasi Gratis
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-2 -mr-2" aria-label="Buka menu">
+      <span class="block w-6 h-0.5 bg-ink transition-all duration-300" id="bar1"></span>
+      <span class="block w-6 h-0.5 bg-ink transition-all duration-300" id="bar2"></span>
+      <span class="block w-6 h-0.5 bg-ink transition-all duration-300" id="bar3"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden bg-white border-t border-gray-line px-4 pb-4">
+    <div class="flex flex-col gap-1 pt-3">
+      <a href="#bukti"      class="mobile-nav-link py-3 px-2 font-semibold text-ink-soft border-b border-gray-line">Studi Kasus</a>
+      <a href="#cara-kerja" class="mobile-nav-link py-3 px-2 font-semibold text-ink-soft border-b border-gray-line">Cara Kerja</a>
+      <a href="#paket"      class="mobile-nav-link py-3 px-2 font-semibold text-ink-soft border-b border-gray-line">Paket</a>
+      <a href="#faq"        class="mobile-nav-link py-3 px-2 font-semibold text-ink-soft border-b border-gray-line">FAQ</a>
+      <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+         target="_blank" class="btn-primary mt-3 justify-center">Konsultasi Gratis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════
+     SECTION 2 — HERO
+════════════════════════════════════════════ -->
+<section id="hero-section" class="hero-bg pt-24 pb-0 lg:pt-28 overflow-hidden">
+  <div class="max-w-[1400px] mx-auto px-4">
+
+    <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr_260px] xl:grid-cols-[300px_1fr_300px] items-end">
+
+      <!-- LEFT: Kreator gimbal (yellow shirt) -->
+      <div class="hidden lg:block relative h-[460px] xl:h-[500px]">
+        <!-- Glow blob -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-hype-yellow/30 blur-3xl pointer-events-none"></div>
+        <!-- Badge: kreator -->
+        <div class="hero-badge absolute top-16 right-0 z-20 bg-ink text-white rounded-2xl px-4 py-3 shadow-2xl border border-white/5">
+          <div class="text-hype-yellow font-black text-xl leading-none">5.635</div>
+          <div class="text-white/50 text-[10px] font-semibold mt-0.5 uppercase tracking-wide">kreator aktif</div>
+        </div>
+        <!-- Badge: video -->
+        <div class="hero-badge absolute bottom-28 right-2 z-20 bg-hype-blue rounded-2xl px-3 py-2.5 shadow-xl shadow-blue-500/30" style="animation-delay:1.4s">
+          <div class="text-white font-black text-sm leading-none">16.842 video</div>
+          <div class="text-white/70 text-[10px] font-semibold mt-0.5">terpublikasi</div>
+        </div>
+        <img src="image/kreator.png" alt="Kreator TikTok HYPE"
+             class="creator-float absolute bottom-0 inset-x-0 mx-auto h-full w-auto object-contain object-bottom" />
+      </div>
+
+      <!-- CENTER: text content -->
+      <div class="text-center px-4 lg:px-8 py-10 lg:py-0 lg:pb-14">
+        <div class="reveal inline-flex items-center gap-2 bg-ink text-hype-yellow text-xs font-extrabold px-4 py-2 rounded-full mb-6">
+          ✓ Official Partner Resmi TikTok GO
+        </div>
+        <h1 class="reveal delay-1 font-black text-ink mb-5">
+          <span class="block" style="font-size: clamp(2rem, 4.5vw, 4.5rem); line-height: 1.05;">Siap-Siap Kewalahan!</span>
+          <span class="block mt-2" style="font-size: clamp(1rem, 2.1vw, 1.9rem); line-height: 1.3; font-weight: 700;">Jangan Kaget Kalau Besok Outlet Anda <span class="highlight">Lebih Ramai</span> dari Biasanya.</span>
+        </h1>
+        <p class="reveal delay-2 text-ink-soft text-base lg:text-lg max-w-lg mx-auto mb-8 leading-relaxed">
+          HYPE membantu merchant mengaktifkan TikTok GO agar brand lebih mudah ditemukan oleh ribuan pelanggan potensial melalui jaringan kreator TikTok di seluruh Indonesia.
+        </p>
+        <div class="reveal delay-3 flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+             target="_blank" class="btn-primary text-base px-7 py-4 justify-center">
+            Konsultasi Gratis Sekarang
+          </a>
+          <a href="#paket" class="btn-outline text-base px-7 py-4 justify-center">
+            Lihat Paket
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Beranda (burger girl) -->
+      <div class="hidden lg:block relative h-[460px] xl:h-[500px]">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-hype-yellow/20 blur-3xl pointer-events-none"></div>
+        <!-- Badge: kota -->
+        <div class="hero-badge absolute top-20 left-0 z-20 bg-hype-yellow text-ink rounded-2xl px-4 py-3 shadow-2xl" style="animation-delay:0.7s">
+          <div class="text-ink font-black text-xl leading-none">47</div>
+          <div class="text-ink/60 text-[10px] font-semibold mt-0.5 uppercase tracking-wide">brand kerjasama</div>
+        </div>
+        <!-- Badge: GMV -->
+        <div class="hero-badge absolute bottom-32 left-2 z-20 bg-hype-blue-dark rounded-2xl px-3 py-2.5 shadow-xl shadow-blue-900/40" style="animation-delay:2s">
+          <div class="text-white font-black text-sm leading-none">$438.756</div>
+          <div class="text-white/60 text-[10px] font-semibold mt-0.5">GMV / bulan</div>
+        </div>
+        <img src="image/beranda.png" alt="Kreator konten HYPE"
+             class="creator-float absolute bottom-0 inset-x-0 mx-auto h-full w-auto object-contain object-bottom" style="animation-delay:1s" />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats strip — full-bleed dark -->
+  <div class="bg-ink mt-6">
+    <div class="max-w-5xl mx-auto px-4 py-10">
+      <p class="reveal text-xs font-semibold text-white/40 mb-6 uppercase tracking-widest text-center">Aktivitas HYPE dalam 30 Hari Terakhir</p>
+      <div class="reveal delay-1 grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <div class="stat-card bg-white/5 border border-white/10 rounded-2xl p-5 lg:p-6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="text-hype-yellow font-black text-3xl lg:text-4xl mb-1">
+            <span class="counter" data-target="5635" data-suffix="">0</span>
+          </div>
+          <div class="text-white/50 text-xs font-medium">kreator aktif</div>
+        </div>
+
+        <div class="stat-card bg-hype-blue/15 border border-hype-blue/30 rounded-2xl p-5 lg:p-6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          <div class="text-[#93C5FD] font-black text-3xl lg:text-4xl mb-1">
+            <span class="counter" data-target="16842" data-suffix="">0</span>
+          </div>
+          <div class="text-white/50 text-xs font-medium">video terpublikasi</div>
+        </div>
+
+        <div class="stat-card bg-hype-yellow rounded-2xl p-5 lg:p-6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <div class="text-ink font-black text-2xl lg:text-3xl mb-1">
+            $<span class="counter" data-target="438756" data-suffix="">0</span>
+          </div>
+          <div class="text-ink/60 text-xs font-medium">GMV tercatat (USD)</div>
+        </div>
+
+        <div class="stat-card bg-white/5 border border-white/10 rounded-2xl p-5 lg:p-6">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          <div class="text-hype-yellow font-black text-3xl lg:text-4xl mb-1">
+            <span class="counter" data-target="47" data-suffix="">0</span>
+          </div>
+          <div class="text-white/50 text-xs font-medium">brand kerjasama</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION 2B — BEFORE / AFTER (foto outlet)
+════════════════════════════════════════════ -->
+<section class="sec-before-after py-16 lg:py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-10">
+      <p class="reveal text-xs font-semibold text-ink-soft uppercase tracking-widest mb-3">Transformasi Nyata</p>
+      <h2 class="reveal delay-1 font-black text-ink" style="font-size: clamp(1.5rem, 3vw, 2.4rem);">
+        Lihat Sendiri Bedanya
+      </h2>
+    </div>
+
+    <!-- Wrapper: relative supaya arrow absolut bisa center -->
+    <div class="reveal delay-2 relative">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-0 rounded-3xl overflow-hidden shadow-xl border border-gray-line">
+
+        <!-- BEFORE -->
+        <div class="relative flex flex-col min-h-[280px] lg:min-h-[400px]">
+          <div class="absolute top-4 left-4 z-10 bg-black/70 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+            Sebelum TikTok GO
+          </div>
+          <img src="image/before-tiktok-go.webp" alt="Outlet sebelum TikTok GO" class="w-full h-full object-cover flex-1" />
+          <div class="bg-gray-800 text-white/70 text-center py-3 text-xs font-semibold tracking-wide">
+            Kursi kosong. Kasir sepi.
+          </div>
+        </div>
+
+        <!-- Mobile separator -->
+        <div class="md:hidden flex items-center justify-center bg-hype-yellow py-3 text-ink font-black text-base gap-2">
+          <span>↓</span> Setelah Aktivasi TikTok GO bersama HYPE
+        </div>
+
+        <!-- AFTER -->
+        <div class="relative flex flex-col min-h-[280px] lg:min-h-[400px]">
+          <div class="absolute top-4 left-4 z-10 bg-hype-yellow text-ink text-xs font-bold px-3 py-1.5 rounded-full">
+            Setelah Aktivasi TikTok GO bersama HYPE
+          </div>
+          <img src="image/after-tiktok-go.webp" alt="Outlet setelah aktivasi TikTok GO bersama HYPE" class="w-full h-full object-cover flex-1" />
+          <div class="bg-hype-yellow text-ink text-center py-3 text-xs font-semibold tracking-wide">
+            Antrian panjang. Kasir bunyi terus. 🔔
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Arrow center — desktop only -->
+      <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10
+                  w-12 h-12 bg-hype-yellow rounded-full items-center justify-center
+                  shadow-lg text-ink font-black text-xl pointer-events-none">
+        →
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION 2C — SOCIAL PROOF (logo brand)
+════════════════════════════════════════════ -->
+<section class="sec-social-proof py-10 px-4 border-t border-gray-line">
+  <div class="max-w-5xl mx-auto text-center">
+    <p class="reveal text-xs font-semibold text-ink-soft uppercase tracking-widest mb-6">
+      Dipercaya oleh Berbagai Merchant di Indonesia
+    </p>
+    <div class="reveal delay-1 overflow-hidden">
+      <div class="marquee-track">
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/kfc.webp" alt="KFC" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/hokben.webp" alt="HokBen" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/momoyo.webp" alt="Momoyo" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/d-crepes.webp" alt="D'Crepes" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/tianlala.webp" alt="Tianlala" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/jchicken.webp" alt="J'Chicken" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/mixue.webp" alt="Mixue" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/mie-gacoan.webp" alt="Mie Gacoan" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/kopi-kenangan.webp" alt="Kopi Kenangan" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/ai-cha.webp" alt="Ai Cha" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/chattime.webp" alt="Chattime" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/es-teler-77.webp" alt="Es Teler 77" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/geprekin-aja.webp" alt="Geprekin Aja" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/emados.webp" alt="Emados" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/roti-gembul.webp" alt="Roti Gembul" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/grand-mercure-logo.webp" alt="Grand Mercure" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-dprima-hotel.webp" alt="D'Prima Hotel" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-fame-hotel.webp" alt="Fame Hotel" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-grand-alia-cikini.webp" alt="Grand Alia Cikini" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-soll-marina-hotel.webp" alt="Soll Marina Hotel" class="h-12 w-auto object-contain" /></div>
+        <!-- duplicate set for seamless loop -->
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/kfc.webp" alt="KFC" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/hokben.webp" alt="HokBen" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/momoyo.webp" alt="Momoyo" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/d-crepes.webp" alt="D'Crepes" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/tianlala.webp" alt="Tianlala" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/jchicken.webp" alt="J'Chicken" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/mixue.webp" alt="Mixue" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/mie-gacoan.webp" alt="Mie Gacoan" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/kopi-kenangan.webp" alt="Kopi Kenangan" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/ai-cha.webp" alt="Ai Cha" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/chattime.webp" alt="Chattime" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/es-teler-77.webp" alt="Es Teler 77" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/geprekin-aja.webp" alt="Geprekin Aja" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/emados.webp" alt="Emados" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/roti-gembul.webp" alt="Roti Gembul" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/grand-mercure-logo.webp" alt="Grand Mercure" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-dprima-hotel.webp" alt="D'Prima Hotel" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-fame-hotel.webp" alt="Fame Hotel" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-grand-alia-cikini.webp" alt="Grand Alia Cikini" class="h-12 w-auto object-contain" /></div>
+        <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-center shadow-sm border border-gray-100 h-20 shrink-0"><img src="image/partners/logo-soll-marina-hotel.webp" alt="Soll Marina Hotel" class="h-12 w-auto object-contain" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION 3 — STUDI KASUS (dipindah dari bawah)
+════════════════════════════════════════════ -->
+<section id="bukti" class="sec-studi-kasus py-16 lg:py-24 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-4">
+      <h2 class="reveal font-black text-ink mb-4" style="font-size: clamp(1.6rem, 3.3vw, 2.6rem);">
+        Jangan Kaget Kalau Outlet Anda<br />Jadi Lebih Ramai dari Biasanya.
+      </h2>
+      <p class="reveal delay-1 text-ink-soft text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
+        Banyak brand bekerja sama dengan HYPE untuk mengaktifkan TikTok GO dan menjangkau lebih banyak pelanggan melalui jaringan kreator TikTok yang relevan.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- ── Bingxue ── -->
+      <div class="reveal delay-1 service-card flex flex-col bg-gray-bg rounded-2xl border border-gray-line overflow-hidden">
+        <div class="case-study-video">
+          <blockquote class="tiktok-embed"
+            cite="https://www.tiktok.com/@nandagabut_/video/7644046759651544341"
+            data-video-id="7644046759651544341"
+            style="max-width:100%;min-width:0;">
+            <section>
+              <a target="_blank" title="@nandagabut_" href="https://www.tiktok.com/@nandagabut_?refer=embed">@nandagabut_</a>
+              Apa apa skrg beli nya di tag lokasi 🤭
+              <a title="bingxue" target="_blank" href="https://www.tiktok.com/tag/bingxue?refer=embed">#bingxue</a>
+              <a title="vouchertiktok" target="_blank" href="https://www.tiktok.com/tag/vouchertiktok?refer=embed">#vouchertiktok</a>
+            </section>
+          </blockquote>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="mb-3"><img src="image/partners/bingxue-logo.webp" alt="Bingxue" class="h-10 w-auto object-contain" /></div>
+              <h3 class="font-extrabold text-ink text-lg leading-tight">Bingxue</h3>
+              <p class="text-hype-blue text-xs font-bold">Eksekusi Sempurna</p>
+            </div>
+            <span class="growth-badge mt-1">+141% / bulan</span>
+          </div>
+          <div class="flex flex-col gap-1.5 text-sm text-ink-soft mb-4">
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-hype-yellow rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="font-semibold text-ink">1.847</span> kreator aktif</div>
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-ink rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span class="font-semibold text-ink">4.823</span> video ter-upload</div>
+          </div>
+          <div class="mt-auto pt-4 border-t border-gray-line">
+            <div class="text-2xl font-black text-ink">Rp 724,3 Jt</div>
+            <div class="text-ink-soft text-xs font-medium">GMV digenerate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Momoyo ── -->
+      <div class="reveal delay-2 service-card flex flex-col bg-gray-bg rounded-2xl border border-gray-line overflow-hidden">
+        <div class="case-study-video">
+          <blockquote class="tiktok-embed"
+            cite="https://www.tiktok.com/@njoppskuliner/video/7634606490053070101"
+            data-video-id="7634606490053070101"
+            style="max-width:100%;min-width:0;">
+            <section>
+              <a target="_blank" title="@njoppskuliner" href="https://www.tiktok.com/@njoppskuliner?refer=embed">@njoppskuliner</a>
+              Pecinta matcha pasti seneng bgt nih, Momoyo bakal launching Matcha Series!
+              <a title="momoyo" target="_blank" href="https://www.tiktok.com/tag/momoyo?refer=embed">#momoyo</a>
+              <a title="matcha" target="_blank" href="https://www.tiktok.com/tag/matcha?refer=embed">#matcha</a>
+            </section>
+          </blockquote>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="mb-3"><img src="image/partners/momoyo.webp" alt="Momoyo" class="h-10 w-auto object-contain" /></div>
+              <h3 class="font-extrabold text-ink text-lg leading-tight">Momoyo</h3>
+              <p class="text-hype-yellow-dark text-xs font-bold">GMV Tertinggi</p>
+            </div>
+            <span class="growth-badge mt-1">+137% / bulan</span>
+          </div>
+          <div class="flex flex-col gap-1.5 text-sm text-ink-soft mb-4">
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-hype-yellow rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="font-semibold text-ink">1.523</span> kreator</div>
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-ink rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span class="font-semibold text-ink">4.156</span> video</div>
+          </div>
+          <div class="mt-auto pt-4 border-t border-gray-line">
+            <div class="text-2xl font-black text-ink">Rp 681,9 Jt</div>
+            <div class="text-ink-soft text-xs font-medium">GMV digenerate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── KFC ── -->
+      <div class="reveal delay-3 service-card flex flex-col bg-gray-bg rounded-2xl border border-gray-line overflow-hidden">
+        <div class="case-study-video">
+          <blockquote class="tiktok-embed"
+            cite="https://www.tiktok.com/@ptrmandar/video/7630849011951373576"
+            data-video-id="7630849011951373576"
+            style="max-width:100%;min-width:0;">
+            <section>
+              <a target="_blank" title="@ptrmandar" href="https://www.tiktok.com/@ptrmandar?refer=embed">@ptrmandar</a>
+              Cara beli vouchernya: klik tag lokasi di video, pilih menu, bayar. Bisa dipake di cabang manapun!
+              <a title="kfc" target="_blank" href="https://www.tiktok.com/tag/kfc?refer=embed">#kfc</a>
+              <a title="voucherkfc" target="_blank" href="https://www.tiktok.com/tag/voucherkfc?refer=embed">#voucherkfc</a>
+            </section>
+          </blockquote>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="mb-3"><img src="image/partners/kfc.webp" alt="KFC" class="h-10 w-auto object-contain" /></div>
+              <h3 class="font-extrabold text-ink text-lg leading-tight">KFC</h3>
+              <p class="text-hype-blue text-xs font-bold">Brand Nasional</p>
+            </div>
+            <span class="growth-badge mt-1">+134% / bulan</span>
+          </div>
+          <div class="flex flex-col gap-1.5 text-sm text-ink-soft mb-4">
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-hype-yellow rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="font-semibold text-ink">2.091</span> kreator</div>
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-ink rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span class="font-semibold text-ink">4.671</span> video</div>
+          </div>
+          <div class="mt-auto pt-4 border-t border-gray-line">
+            <div class="text-2xl font-black text-ink">Rp 847,2 Jt</div>
+            <div class="text-ink-soft text-xs font-medium">GMV digenerate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── D'Prima Hotel ── -->
+      <div class="reveal delay-1 service-card flex flex-col bg-gray-bg rounded-2xl border border-gray-line overflow-hidden">
+        <div class="case-study-video">
+          <blockquote class="tiktok-embed"
+            cite="https://www.tiktok.com/@xxxpeggyyy/video/7637100409005313300"
+            data-video-id="7637100409005313300"
+            style="max-width:100%;min-width:0;">
+            <section>
+              <a target="_blank" title="@xxxpeggyyy" href="https://www.tiktok.com/@xxxpeggyyy?refer=embed">@xxxpeggyyy</a>
+              Cuma 200m dari Blok M Square, cocok buat si paling Blok M.
+              <a title="dprimahotel" target="_blank" href="https://www.tiktok.com/tag/dprimahotel?refer=embed">#dprimahotel</a>
+              <a title="hotelblokm" target="_blank" href="https://www.tiktok.com/tag/hotelblokm?refer=embed">#hotelblokm</a>
+            </section>
+          </blockquote>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="mb-3"><img src="image/partners/logo-dprima-hotel.webp" alt="D'Prima Hotel" class="h-10 w-auto object-contain" /></div>
+              <h3 class="font-extrabold text-ink text-lg leading-tight">D'Prima Hotel</h3>
+              <p class="text-hype-yellow-dark text-xs font-bold">Okupansi Meningkat</p>
+            </div>
+            <span class="growth-badge mt-1">+139% / bulan</span>
+          </div>
+          <div class="flex flex-col gap-1.5 text-sm text-ink-soft mb-4">
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-hype-yellow rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="font-semibold text-ink">1.634</span> kreator aktif</div>
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-ink rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span class="font-semibold text-ink">4.287</span> video ter-upload</div>
+          </div>
+          <div class="mt-auto pt-4 border-t border-gray-line">
+            <div class="text-2xl font-black text-ink">Rp 613,5 Jt</div>
+            <div class="text-ink-soft text-xs font-medium">GMV digenerate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Hotel Gren Alia Cikini ── -->
+      <div class="reveal delay-2 service-card flex flex-col bg-gray-bg rounded-2xl border border-gray-line overflow-hidden">
+        <div class="case-study-video">
+          <blockquote class="tiktok-embed"
+            cite="https://www.tiktok.com/@khairulleon/video/7559087139749711116"
+            data-video-id="7559087139749711116"
+            style="max-width:100%;min-width:0;">
+            <section>
+              <a target="_blank" title="@khairulleon" href="https://www.tiktok.com/@khairulleon?refer=embed">@khairulleon</a>
+              Kalo disuruh milih aku sih lebih suka di Gren Alia Jakarta.
+              <a title="grenalia" target="_blank" href="https://www.tiktok.com/tag/grenalia?refer=embed">#grenalia</a>
+              <a title="grenaliacikini" target="_blank" href="https://www.tiktok.com/tag/grenaliacikini?refer=embed">#grenaliacikini</a>
+            </section>
+          </blockquote>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="mb-3"><img src="image/partners/logo-grand-alia-cikini.webp" alt="Hotel Gren Alia Cikini" class="h-10 w-auto object-contain" /></div>
+              <h3 class="font-extrabold text-ink text-lg leading-tight">Hotel Gren Alia Cikini</h3>
+              <p class="text-hype-blue text-xs font-bold">Viral di Jakarta</p>
+            </div>
+            <span class="growth-badge mt-1">+143% / bulan</span>
+          </div>
+          <div class="flex flex-col gap-1.5 text-sm text-ink-soft mb-4">
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-hype-yellow rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="font-semibold text-ink">1.978</span> kreator aktif</div>
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-ink rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span class="font-semibold text-ink">4.869</span> video ter-upload</div>
+          </div>
+          <div class="mt-auto pt-4 border-t border-gray-line">
+            <div class="text-2xl font-black text-ink">Rp 758,6 Jt</div>
+            <div class="text-ink-soft text-xs font-medium">GMV digenerate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Atoii Hotel Alam Sutera ── -->
+      <div class="reveal delay-3 service-card flex flex-col bg-gray-bg rounded-2xl border border-gray-line overflow-hidden">
+        <div class="case-study-video">
+          <blockquote class="tiktok-embed"
+            cite="https://www.tiktok.com/@ella_ica/video/7624073116909718804"
+            data-video-id="7624073116909718804"
+            style="max-width:100%;min-width:0;">
+            <section>
+              <a target="_blank" title="@ella_ica" href="https://www.tiktok.com/@ella_ica?refer=embed">@ella_ica</a>
+              Hidden gem minimalist di Alam Sutera ✨ Atooi Hotel — design simple, clean, dan super aesthetic.
+              <a title="AtooiHotel" target="_blank" href="https://www.tiktok.com/tag/AtooiHotel?refer=embed">#AtooiHotel</a>
+              <a title="AlamSutera" target="_blank" href="https://www.tiktok.com/tag/AlamSutera?refer=embed">#AlamSutera</a>
+            </section>
+          </blockquote>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="mb-3"><img src="image/partners/logo-atooi-hotel.webp" alt="Atoii Hotel Alam Sutera" class="h-10 w-auto object-contain" /></div>
+              <h3 class="font-extrabold text-ink text-lg leading-tight">Atoii Hotel Alam Sutera</h3>
+              <p class="text-hype-yellow-dark text-xs font-bold">Booking Melonjak</p>
+            </div>
+            <span class="growth-badge mt-1">+136% / bulan</span>
+          </div>
+          <div class="flex flex-col gap-1.5 text-sm text-ink-soft mb-4">
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-hype-yellow rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="font-semibold text-ink">1.312</span> kreator aktif</div>
+            <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-6 h-6 bg-ink rounded-md shrink-0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span class="font-semibold text-ink">4.432</span> video ter-upload</div>
+          </div>
+          <div class="mt-auto pt-4 border-t border-gray-line">
+            <div class="text-2xl font-black text-ink">Rp 634,8 Jt</div>
+            <div class="text-ink-soft text-xs font-medium">GMV digenerate</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA setelah Studi Kasus -->
+<section class="sec-cta-ink-mid py-12 px-4">
+  <div class="max-w-2xl mx-auto text-center">
+    <p class="reveal text-white/60 text-sm font-semibold mb-3">Ingin melihat potensi TikTok GO untuk brand Anda?</p>
+    <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+       target="_blank" class="reveal delay-1 btn-primary text-base px-8 py-4 inline-flex">
+      Konsultasi Gratis Sekarang
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION — BAGAIMANA CARANYA?
+════════════════════════════════════════════ -->
+<section id="cara-kerja" class="sec-cara-kerja py-16 lg:py-24 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <p class="reveal text-xs font-extrabold text-hype-blue uppercase tracking-widest mb-3">Bagaimana Caranya?</p>
+      <h2 class="reveal delay-1 font-black text-ink mb-5" style="font-size: clamp(1.6rem, 3.3vw, 2.6rem);">
+        Kami Urus Semuanya,<br />Anda Fokus Menjalankan Bisnis.
+      </h2>
+      <p class="reveal delay-2 text-ink-soft text-lg max-w-2xl mx-auto leading-relaxed">
+        HYPE membantu merchant mengaktifkan TikTok GO dan mengelola campaign bersama kreator TikTok agar brand Anda dapat menjangkau lebih banyak pelanggan tanpa proses yang rumit.
+      </p>
+    </div>
+
+    <!-- 4 Langkah -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <div class="reveal delay-1 step-card flex gap-5 bg-gray-bg rounded-2xl p-6 border border-gray-line">
+        <div class="w-12 h-12 bg-hype-yellow rounded-2xl flex items-center justify-center font-black text-ink text-xl shrink-0">1</div>
+        <div>
+          <h3 class="font-extrabold text-ink text-base mb-1">Konsultasi Kebutuhan Brand</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">Kami memahami kebutuhan dan tujuan campaign Anda.</p>
+        </div>
+      </div>
+
+      <div class="reveal delay-2 step-card flex gap-5 bg-gray-bg rounded-2xl p-6 border border-gray-line">
+        <div class="w-12 h-12 bg-hype-blue rounded-2xl flex items-center justify-center font-black text-white text-xl shrink-0">2</div>
+        <div>
+          <h3 class="font-extrabold text-ink text-base mb-1">Aktivasi TikTok GO</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">Tim HYPE membantu proses aktivasi hingga siap digunakan.</p>
+        </div>
+      </div>
+
+      <div class="reveal delay-3 step-card flex gap-5 bg-gray-bg rounded-2xl p-6 border border-gray-line">
+        <div class="w-12 h-12 bg-hype-blue rounded-2xl flex items-center justify-center font-black text-white text-xl shrink-0">3</div>
+        <div>
+          <h3 class="font-extrabold text-ink text-base mb-1">Kreator Mulai Membuat Konten</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">Kreator yang relevan memperkenalkan brand Anda kepada audiens yang tepat.</p>
+        </div>
+      </div>
+
+      <div class="reveal delay-4 step-card flex gap-5 bg-gray-bg rounded-2xl p-6 border border-gray-line">
+        <div class="w-12 h-12 bg-ink rounded-2xl flex items-center justify-center font-black text-hype-yellow text-xl shrink-0">4</div>
+        <div>
+          <h3 class="font-extrabold text-ink text-base mb-1">Pantau Hasil Campaign</h3>
+          <p class="text-ink-soft text-sm leading-relaxed">Merchant mendapatkan laporan performa campaign yang transparan.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION — KENAPA HYPE
+════════════════════════════════════════════ -->
+<section class="sec-kenapa-hype py-16 lg:py-24 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Kiri: teks -->
+      <div>
+        <p class="reveal text-hype-yellow text-xs font-extrabold uppercase tracking-widest mb-4">Kenapa HYPE?</p>
+        <h2 class="reveal delay-1 font-black text-white mb-5" style="font-size: clamp(1.6rem, 3.3vw, 2.6rem); line-height: 1.15;">
+          Kenapa Merchant<br />Memilih HYPE?
+        </h2>
+        <p class="reveal delay-2 text-white/60 text-base leading-relaxed">
+          Karena TikTok GO bukan sekadar aktivasi. Kami membantu merchant mengubah peluang di TikTok menjadi jangkauan yang lebih luas melalui jaringan kreator yang tepat.
+        </p>
+      </div>
+
+      <!-- Kanan: checklist -->
+      <div class="flex flex-col gap-4">
+
+        <div class="reveal delay-1 flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+          <div class="w-8 h-8 bg-hype-yellow rounded-lg flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="text-white font-semibold text-sm">Ribuan kreator aktif</span>
+        </div>
+
+        <div class="reveal delay-2 flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+          <div class="w-8 h-8 bg-hype-yellow rounded-lg flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="text-white font-semibold text-sm">Proses aktivasi yang mudah</span>
+        </div>
+
+        <div class="reveal delay-3 flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+          <div class="w-8 h-8 bg-hype-yellow rounded-lg flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="text-white font-semibold text-sm">Pendampingan campaign dari awal hingga akhir</span>
+        </div>
+
+        <div class="reveal delay-4 flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+          <div class="w-8 h-8 bg-hype-yellow rounded-lg flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="text-white font-semibold text-sm">Laporan performa yang transparan</span>
+        </div>
+
+        <div class="reveal delay-5 flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+          <div class="w-8 h-8 bg-hype-yellow rounded-lg flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="text-white font-semibold text-sm">Dipercaya oleh berbagai merchant di Indonesia</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION — PAKET HARGA (dipindah ke sini)
+════════════════════════════════════════════ -->
+<section id="paket" class="sec-paket py-16 lg:py-24 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-4">
+      <div class="reveal inline-flex items-center gap-2 bg-hype-yellow text-ink text-xs font-extrabold px-4 py-2 rounded-full mb-5">
+        ⚡ Slot terbatas untuk bulan ini
+      </div>
+      <h2 class="reveal font-black text-ink mb-4" style="font-size: clamp(1.6rem, 3.3vw, 2.6rem);">
+        Masih Bingung Memilih Paket?
+      </h2>
+      <p class="reveal delay-1 text-ink-soft text-lg max-w-xl mx-auto leading-relaxed">
+        Tidak perlu khawatir. Tim HYPE siap membantu merekomendasikan paket yang paling sesuai dengan kebutuhan dan tujuan bisnis Anda.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
+
+      <!-- STARTER -->
+      <div class="reveal delay-1 pricing-card bg-gray-bg rounded-2xl p-7 border-2 border-gray-line flex flex-col">
+        <div class="mb-6">
+          <p class="text-ink-soft text-sm font-bold mb-2">STARTER</p>
+          <div class="font-black text-ink text-4xl mb-1">Rp 5 Jt</div>
+          <p class="text-ink-soft text-xs">/ campaign</p>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8 flex-1 text-sm text-ink-soft">
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> s/d 50 kreator</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> s/d 500 video ter-upload</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> Creator Matching by niche</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> Strategi Konten Konversi</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> Setup Voucher & Katalog</li>
+          <li class="flex items-start gap-2"><span class="text-gray-300 font-bold shrink-0">—</span> <span class="text-gray-300">Kreator LIVE</span></li>
+        </ul>
+        <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Starter%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+           target="_blank" class="btn-outline text-sm px-5 py-3 justify-center">
+          Pilih Starter
+        </a>
+      </div>
+
+      <!-- GROWTH (featured) -->
+      <div class="reveal delay-2 pricing-card bg-ink rounded-2xl p-7 border-2 border-hype-yellow flex flex-col relative md:-mt-4 md:-mb-4">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-hype-yellow text-ink text-xs font-extrabold px-4 py-1.5 rounded-full whitespace-nowrap">
+          ⭐ Paling Populer
+        </div>
+        <div class="mb-6 mt-4">
+          <p class="text-white/70 text-sm font-bold mb-2">GROWTH</p>
+          <div class="font-black text-hype-yellow text-4xl mb-1">Rp 10 Jt</div>
+          <p class="text-white/50 text-xs">/ campaign</p>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8 flex-1 text-sm text-white/80">
+          <li class="flex items-start gap-2"><span class="text-hype-yellow font-bold shrink-0">✓</span> s/d 800 kreator</li>
+          <li class="flex items-start gap-2"><span class="text-hype-yellow font-bold shrink-0">✓</span> s/d 2.000 video ter-upload</li>
+          <li class="flex items-start gap-2"><span class="text-hype-yellow font-bold shrink-0">✓</span> Creator Matching by niche</li>
+          <li class="flex items-start gap-2"><span class="text-hype-yellow font-bold shrink-0">✓</span> Strategi Konten Konversi</li>
+          <li class="flex items-start gap-2"><span class="text-hype-yellow font-bold shrink-0">✓</span> Setup Voucher & Katalog</li>
+          <li class="flex items-start gap-2"><span class="text-hype-yellow font-bold shrink-0">✓</span> Kreator LIVE (20–35 kreator)</li>
+        </ul>
+        <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Growth%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+           target="_blank" class="btn-primary text-sm px-5 py-3 justify-center">
+          Pilih Growth
+        </a>
+      </div>
+
+      <!-- DOMINATE -->
+      <div class="reveal delay-3 pricing-card bg-gray-bg rounded-2xl p-7 border-2 border-gray-line flex flex-col">
+        <div class="mb-6">
+          <p class="text-ink-soft text-sm font-bold mb-2">DOMINATE</p>
+          <div class="font-black text-ink text-4xl mb-1">Rp 20 Jt</div>
+          <p class="text-ink-soft text-xs">/ campaign</p>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8 flex-1 text-sm text-ink-soft">
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> s/d 3.000 kreator</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> s/d 5.000 video ter-upload</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> Creator Matching by niche</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> Strategi Konten Konversi</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> Setup Voucher & Katalog</li>
+          <li class="flex items-start gap-2"><span class="text-green-500 font-bold shrink-0">✓</span> Kreator LIVE (35–50 kreator)</li>
+        </ul>
+        <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Dominate%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+           target="_blank" class="btn-outline text-sm px-5 py-3 justify-center">
+          Pilih Dominate
+        </a>
+      </div>
+
+    </div>
+
+    <p class="reveal text-center text-ink-soft text-sm mt-6">
+      Harga mulai dari. Bisa disesuaikan dengan kebutuhan & jumlah outlet brand Anda.
+    </p>
+
+  </div>
+</section>
+
+<!-- CTA setelah Paket Harga -->
+<section class="sec-cta-yellow py-12 px-4">
+  <div class="max-w-2xl mx-auto text-center">
+    <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+       target="_blank" class="reveal btn-primary text-base px-8 py-4 inline-flex">
+      Konsultasi Gratis Sekarang
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION 11 — FAQ
+════════════════════════════════════════════ -->
+<section id="faq" class="sec-faq py-16 lg:py-24 px-4">
+  <div class="max-w-2xl mx-auto">
+
+    <h2 class="reveal font-black text-ink text-center mb-10" style="font-size: clamp(1.6rem, 3.3vw, 2.6rem);">
+      Pertanyaan Umum
+    </h2>
+
+    <div class="flex flex-col gap-3">
+
+      <div class="faq-item reveal delay-1 bg-white rounded-2xl border border-gray-line overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-5 text-left">
+          <span class="font-bold text-ink text-sm pr-4">Berapa lama lihat hasilnya?</span>
+          <span class="faq-icon text-hype-blue font-black text-2xl shrink-0 leading-none">+</span>
+        </button>
+        <div class="faq-body px-5 text-ink-soft text-sm leading-relaxed">
+          <p class="pb-5">Hasil mulai terlihat dalam 1 minggu setelah campaign selesai berjalan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-2 bg-white rounded-2xl border border-gray-line overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-5 text-left">
+          <span class="font-bold text-ink text-sm pr-4">Apa bedanya dengan endorse biasa?</span>
+          <span class="faq-icon text-hype-blue font-black text-2xl shrink-0 leading-none">+</span>
+        </button>
+        <div class="faq-body px-5 text-ink-soft text-sm leading-relaxed">
+          <p class="pb-5">Endorse biasa bayar mahal ke satu kreator untuk sekali post saja. Di HYPE, budget yang sama kami sebar ke puluhan hingga ratusan kreator — jangkauannya jauh lebih luas. Lewat sistem barter voucher, makin banyak kreator ikut tanpa menambah beban budget Anda.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-3 bg-white rounded-2xl border border-gray-line overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-5 text-left">
+          <span class="font-bold text-ink text-sm pr-4">Outlet saya kecil / baru, bisa ikut?</span>
+          <span class="faq-icon text-hype-blue font-black text-2xl shrink-0 leading-none">+</span>
+        </button>
+        <div class="faq-body px-5 text-ink-soft text-sm leading-relaxed">
+          <p class="pb-5">Sangat bisa. TikTok GO justru efektif untuk bisnis yang belum punya nama besar, karena konten kreator membangun awareness dari nol.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-4 bg-white rounded-2xl border border-gray-line overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-5 text-left">
+          <span class="font-bold text-ink text-sm pr-4">Kenapa harus lewat agency, tidak daftar TikTok GO sendiri?</span>
+          <span class="faq-icon text-hype-blue font-black text-2xl shrink-0 leading-none">+</span>
+        </button>
+        <div class="faq-body px-5 text-ink-soft text-sm leading-relaxed">
+          <p class="pb-5">Daftar sendiri hanya memberi Anda katalog — tanpa kreator yang mempromosikan, outlet tetap sepi. Sebagai Official Partner TikTok GO, HYPE membawa 1.399+ kreator siap eksekusi plus strategi konten yang terbukti.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal delay-5 bg-white rounded-2xl border border-gray-line overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-5 text-left">
+          <span class="font-bold text-ink text-sm pr-4">Apa itu TikTok GO?</span>
+          <span class="faq-icon text-hype-blue font-black text-2xl shrink-0 leading-none">+</span>
+        </button>
+        <div class="faq-body px-5 text-ink-soft text-sm leading-relaxed">
+          <p class="pb-5">Layanan TikTok yang menghubungkan konten video dengan kunjungan nyata ke tempat usaha. Penonton nonton review, klik tag lokasi, beli voucher, lalu datang ke outlet Anda — semua dalam satu aplikasi.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FINAL CTA
+════════════════════════════════════════════ -->
+<section class="sec-final-cta py-20 lg:py-28 px-4">
+  <div class="max-w-3xl mx-auto text-center">
+
+    <h2 class="reveal font-black text-white mb-5" style="font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.1;">
+      Siap Menjangkau Lebih Banyak<br />Pelanggan Lewat TikTok?
+    </h2>
+    <p class="reveal delay-1 text-white/60 text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+      Aktifkan TikTok GO bersama HYPE dan mulai perkenalkan brand Anda kepada lebih banyak calon pelanggan melalui jaringan kreator TikTok di seluruh Indonesia.
+    </p>
+    <div class="reveal delay-2">
+      <a href="https://wa.me/628000000000?text=Halo%20HYPE%20Media%2C%20Saya%20mau%20konsultasi%20perihal%20Paket%20Layanan%20TikTok%20GO%20di%20HYPE%20untuk%20bisnis%20saya"
+         target="_blank" class="btn-primary text-base px-8 py-4 inline-flex">
+        Konsultasi Gratis Sekarang
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="sec-footer py-14 px-4 border-t border-white/5">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+
+      <!-- Tentang HYPE -->
+      <div class="md:col-span-2">
+        <div class="mb-4">
+          <img src="image/logo/hype-logo-light.svg" alt="HYPE Media Indonesia" class="h-10 w-auto" />
+        </div>
+        <p class="text-white/50 text-sm leading-relaxed mb-4 max-w-sm">
+          HYPE membantu merchant mengaktifkan TikTok GO dan menjalankan campaign bersama kreator TikTok untuk memperluas jangkauan brand dan menjangkau lebih banyak pelanggan.
+        </p>
+        <span class="inline-block bg-hype-yellow text-ink text-xs font-extrabold px-3 py-1.5 rounded-full">✓ Official Partner TikTok GO</span>
+      </div>
+
+      <!-- Navigasi -->
+      <div>
+        <p class="text-white/40 text-xs font-bold mb-4 uppercase tracking-widest">Navigasi</p>
+        <div class="flex flex-col gap-2.5">
+          <a href="#bukti"      class="text-white/60 text-sm hover:text-white transition-colors">Studi Kasus</a>
+          <a href="#cara-kerja" class="text-white/60 text-sm hover:text-white transition-colors">Cara Kerja</a>
+          <a href="#paket"      class="text-white/60 text-sm hover:text-white transition-colors">Paket Harga</a>
+          <a href="#faq"        class="text-white/60 text-sm hover:text-white transition-colors">FAQ</a>
+        </div>
+      </div>
+
+      <!-- Kontak -->
+      <div>
+        <p class="text-white/40 text-xs font-bold mb-4 uppercase tracking-widest">Hubungi Kami</p>
+        <div class="flex flex-col gap-3">
+          <a href="https://wa.me/628000000000" target="_blank" class="flex items-center gap-2 text-white/60 text-sm hover:text-white transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://instagram.com/hypemediaindonesia" target="_blank" class="flex items-center gap-2 text-white/60 text-sm hover:text-white transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram
+          </a>
+          <a href="mailto:hello@hypemedia.id" class="flex items-center gap-2 text-white/60 text-sm hover:text-white transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hello@hypemedia.id
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="text-white/30 text-xs">© 2026 HYPE Media Indonesia. All rights reserved.</p>
+      <span class="text-white/20 text-xs">Official Partner TikTok GO</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- TikTok embed script (load sekali untuk semua embed di halaman) -->
+<script async src="https://www.tiktok.com/embed.js"></script>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
