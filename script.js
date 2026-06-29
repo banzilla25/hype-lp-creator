@@ -159,19 +159,158 @@ const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').mat
   }
 })();
 
-/* ── CTA Form → WhatsApp ── */
-(function initForm() {
-  const form = document.getElementById('cta-form');
+/* ── Form Pendaftaran Kreator ── */
+(function initCreatorForm() {
+  const form    = document.getElementById('creator-form');
+  const errorEl = document.getElementById('form-error');
+  const success = document.getElementById('form-success');
   if (!form) return;
+
+  const fieldIds = ['form-wa', 'form-nama', 'form-username', 'form-followers', 'form-domisili', 'form-kategori'];
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name     = document.getElementById('form-name').value.trim();
-    const merchant = document.getElementById('form-merchant').value.trim();
-    const wa       = document.getElementById('form-wa').value.trim();
-    const msg = encodeURIComponent(
-      `Halo HYPE Media, Saya ${name} dari ${merchant} mau konsultasi perihal Paket Layanan TikTok GO di HYPE untuk bisnis saya. Nomor WA saya: ${wa}`
-    );
-    window.open(`https://wa.me/628000000000?text=${msg}`, '_blank');
+
+    const allFilled = fieldIds.every(id => document.getElementById(id).value.trim() !== '');
+
+    if (!allFilled) {
+      errorEl.classList.remove('hidden');
+      return;
+    }
+
+    errorEl.classList.add('hidden');
+    form.classList.add('hidden');
+    success.classList.remove('hidden');
+    success.classList.add('visible');
+  });
+})();
+
+/* ── Our Creators: click-to-load TikTok embed (no auto-load/autoplay) ── */
+(function initCreatorVideoLazyLoad() {
+  function loadTikTokEmbedScript() {
+    const s = document.createElement('script');
+    s.src = 'https://www.tiktok.com/embed.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }
+
+  document.querySelectorAll('.creator-video').forEach(wrap => {
+    const btn = wrap.querySelector('.creator-play');
+    const tpl = wrap.querySelector('.creator-embed-tpl');
+    if (!btn || !tpl) return;
+
+    btn.addEventListener('click', () => {
+      if (wrap.dataset.loaded === 'true') return;
+      wrap.dataset.loaded = 'true';
+      wrap.appendChild(tpl.content.cloneNode(true));
+      loadTikTokEmbedScript();
+    });
+  });
+})();
+
+/* ── Our Creators carousel ── */
+(function initCreatorsCarousel() {
+  const viewport = document.getElementById('creators-viewport');
+  const track    = document.getElementById('creators-track');
+  const source   = document.getElementById('creators-source');
+  const prevBtn  = document.getElementById('creators-prev');
+  const nextBtn  = document.getElementById('creators-next');
+  const dotsWrap = document.getElementById('creators-dots');
+  if (!viewport || !track || !source) return;
+
+  const cards = Array.from(source.children);
+  source.remove();
+
+  let perPage      = null;
+  let currentPage  = 0;
+  let autoplayId   = null;
+  const AUTOPLAY_MS = 6000;
+
+  function getPerPage() {
+    return window.innerWidth >= 1024 ? 6 : 1;
+  }
+
+  function buildSlides() {
+    perPage = getPerPage();
+    track.innerHTML = '';
+    for (let i = 0; i < cards.length; i += perPage) {
+      const slide = document.createElement('div');
+      slide.className = 'creators-slide grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-2 gap-5';
+      cards.slice(i, i + perPage).forEach(card => slide.appendChild(card));
+      track.appendChild(slide);
+    }
+    buildDots();
+  }
+
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    const pageCount = track.children.length;
+    if (pageCount <= 1) return;
+    for (let i = 0; i < pageCount; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', `Ke halaman ${i + 1}`);
+      dot.addEventListener('click', () => { goTo(i); restartAutoplay(); });
+      dotsWrap.appendChild(dot);
+    }
+  }
+
+  function updateArrows() {
+    const pageCount = track.children.length;
+    const hide = pageCount <= 1;
+    if (prevBtn) prevBtn.hidden = hide;
+    if (nextBtn) nextBtn.hidden = hide;
+  }
+
+  function goTo(index) {
+    const pageCount = track.children.length;
+    if (!pageCount) return;
+    currentPage = (index + pageCount) % pageCount;
+    track.style.transform = `translateX(-${currentPage * 100}%)`;
+    dotsWrap.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentPage);
+    });
+  }
+
+  function next() { goTo(currentPage + 1); }
+  function prev() { goTo(currentPage - 1); }
+
+  function startAutoplay() {
+    if (prefersReduced || track.children.length <= 1) return;
+    autoplayId = setInterval(next, AUTOPLAY_MS);
+  }
+  function stopAutoplay() {
+    clearInterval(autoplayId);
+  }
+  function restartAutoplay() {
+    stopAutoplay();
+    startAutoplay();
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { prev(); restartAutoplay(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { next(); restartAutoplay(); });
+
+  viewport.addEventListener('mouseenter', stopAutoplay);
+  viewport.addEventListener('mouseleave', startAutoplay);
+  viewport.addEventListener('touchstart', stopAutoplay, { passive: true });
+  viewport.addEventListener('touchend', () => setTimeout(startAutoplay, 2000), { passive: true });
+
+  buildSlides();
+  updateArrows();
+  goTo(0);
+  startAutoplay();
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (getPerPage() !== perPage) {
+        buildSlides();
+        updateArrows();
+        goTo(0);
+        restartAutoplay();
+      }
+    }, 200);
   });
 })();
 

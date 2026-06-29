@@ -407,6 +407,156 @@ html { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
   padding-left: 14px;
 }
 
+/* ── Our Creators carousel ── */
+.creator-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.creator-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+.creator-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FFD60A, #3B82F6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #0A0A0A;
+  flex-shrink: 0;
+}
+.creator-brand-badge {
+  background: rgba(255, 214, 10, 0.18);
+  color: #0A0A0A;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.creator-video {
+  position: relative;
+  background: #000;
+  max-height: 620px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.creator-video::-webkit-scrollbar { width: 6px; }
+.creator-video::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 9999px; }
+
+/* ── Click-to-load play state (video belum dimuat sampai diklik) ── */
+.creator-play {
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  max-height: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 25%, rgba(59,130,246,0.25) 0%, transparent 60%),
+    linear-gradient(165deg, #1c1c1c 0%, #050505 100%);
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.creator-play-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  background: #FFD60A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(255, 214, 10, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.creator-play:hover .creator-play-circle {
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(255, 214, 10, 0.55);
+}
+.creator-play-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+.creator-video[data-loaded="true"] .creator-play {
+  display: none;
+}
+
+.creator-video blockquote.tiktok-embed {
+  max-width: 100% !important;
+  min-width: unset !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+.creator-video iframe {
+  display: block;
+  width: 100% !important;
+  border: none;
+}
+
+.creators-track {
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.creators-slide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #E5E5E5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.carousel-arrow:hover {
+  background: #0A0A0A;
+  transform: translateY(-50%) scale(1.06);
+}
+.carousel-arrow:hover svg { stroke: #FFD60A; }
+.carousel-arrow-prev { left: 4px; }
+.carousel-arrow-next { right: 4px; }
+.carousel-arrow[hidden] { display: none; }
+@media (min-width: 1024px) {
+  .carousel-arrow-prev { left: -22px; }
+  .carousel-arrow-next { right: -22px; }
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #E5E5E5;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s, width 0.2s;
+}
+.carousel-dot.active {
+  background: #0A0A0A;
+  width: 22px;
+}
+
 /* ─── Media: hide sticky bar on screens that have nav space ─── */
 @media (min-width: 1024px) {
   .wa-float { bottom: 96px; right: 28px; }
@@ -425,6 +575,11 @@ html { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
 /* Social Proof — abu gelap ke terang */
 .sec-social-proof {
   background: linear-gradient(180deg, #e5e5e5 0%, #f4f4f4 100%);
+}
+
+/* Our Creators — putih bersih ke biru pucat halus */
+.sec-creators {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 50%, #ffffff 100%);
 }
 
 /* Studi Kasus — krem kuning atas kiri → putih → kuning pucat bawah kanan */
